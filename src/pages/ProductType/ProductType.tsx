@@ -7,6 +7,8 @@ import { useQueryStates, parseAsInteger, parseAsString, parseAsStringLiteral } f
 import { ProductTypeFilter } from "./ProductTypeFilter"
 import { CustomDataTable } from "@/components/CustomDataTable"
 import { ProductTypeCreate } from "./ProductTypeCreate"
+import { TableSkeleton } from "@/components/skeletons/TableSkeleton"
+import { TableLoading } from "@/components/skeletons/TableLoading"
 
 const fetchProductTypes = async ({ page, search, perPage, sortBy, sortOrder }: FetchProductTypesParams) => {
     const response: AxiosResponse<ProductTypesData> = await api.get('/api/product-types', {
@@ -28,10 +30,11 @@ export function ProductType() {
         { history: 'push' }
     )
 
-    const { data, isError, isFetched } = useQuery({
+    const { data, isError, isLoading, isFetching, isPlaceholderData } = useQuery({
         queryKey: ['ProductTypesTable', params],
         queryFn: () => fetchProductTypes(params),
         placeholderData: (previousData) => previousData,
+        refetchOnWindowFocus: false,
     })
 
     return (
@@ -44,16 +47,30 @@ export function ProductType() {
                 <ProductTypeCreate />
 
                 <div className="w-full md:max-w-58" >
-                    <ProductTypeFilter params={params} setParams={setParams} />
+                    <ProductTypeFilter params={params} setParams={setParams} disabled={isLoading || isFetching} />
                 </div>
             </div>
+
+            {!isError && isLoading && <TableSkeleton />}
 
             {isError && (
                 <p className="text-destructive text-center py-10">* เกิดข้อผิดพลาด ไม่สามารถโหลดข้อมูลได้</p>
             )}
 
-            {!isError && data && isFetched && (
-                <CustomDataTable columns={productTypeColumn} data={data} params={params} setParams={setParams} />
+            {!isError && data && (
+                <div className="relative">
+                    {isFetching && (
+                        <TableLoading />
+                    )}
+                    <div className={isPlaceholderData ? "opacity-70 transition-opacity select-none z-0" : "transition-opacity"}>
+                        <CustomDataTable
+                            columns={productTypeColumn}
+                            data={data}
+                            params={params}
+                            setParams={setParams}
+                        />
+                    </div>
+                </div>
             )}
         </div>
     )

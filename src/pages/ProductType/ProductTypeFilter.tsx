@@ -3,7 +3,7 @@ import { SearchIcon } from "lucide-react"
 import type { useQueryStates } from "nuqs"
 import { useDebouncedCallback } from "use-debounce"
 
-export function ProductTypeFilter({ params, setParams }: { params: ReturnType<typeof useQueryStates>[0], setParams: ReturnType<typeof useQueryStates>[1] }) {
+export function ProductTypeFilter({ params, setParams, disabled }: { params: ReturnType<typeof useQueryStates>[0], setParams: ReturnType<typeof useQueryStates>[1], disabled: boolean }) {
     const handleSearch = useDebouncedCallback((value: string) => {
         setParams({
             search: value
@@ -17,6 +17,7 @@ export function ProductTypeFilter({ params, setParams }: { params: ReturnType<ty
                 defaultValue={params.search}
                 key={params.search}
                 placeholder="Search..."
+                disabled={disabled}
             />
             <InputGroupAddon align="inline-end">
                 <SearchIcon />
