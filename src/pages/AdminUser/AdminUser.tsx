@@ -48,7 +48,7 @@ export function AdminUser() {
                 <AdminUserCreate />
 
                 <div className="w-full md:max-w-58" >
-                    <AdminUserFilter params={params} setParams={setParams} disabled={isLoading || isFetching} />
+                    <AdminUserFilter params={params} setParams={setParams} />
                 </div>
             </div>
 
