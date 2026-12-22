@@ -17,7 +17,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { Pagination } from "@/components/Pagination"
 import type { ResponseFetchDatas } from "@/types/util.type"
 import type { useQueryStates } from "nuqs"
@@ -35,11 +35,13 @@ export function CustomDataTable<TData, TValue>({
     params,
     setParams
 }: DataTableProps<TData, TValue>) {
-    const [sorting, setSorting] = useState<SortingState>([])
-    const [pagination, setPagination] = useState({
-        pageIndex: params.page - 1,
-        pageSize: params.perPage
-    })
+    const sorting: SortingState = [
+        { id: params.sortBy as string, desc: params.sortOrder === 'desc' }
+    ]
+    const pagination = {
+        pageIndex: (params.page as number) - 1,
+        pageSize: params.perPage as number,
+    }
     const table = useReactTable({
         data: data.data,
         columns,
@@ -47,7 +49,6 @@ export function CustomDataTable<TData, TValue>({
         getCoreRowModel: getCoreRowModel(),
         onSortingChange: (updater) => {
             const newSorting = typeof updater === "function" ? updater(sorting) : updater
-            setSorting(newSorting)
             if (newSorting.length > 0) {
                 setParams({
                     sortBy: newSorting[0].id as 'id' | 'name' | 'username' | 'email',
@@ -57,7 +58,6 @@ export function CustomDataTable<TData, TValue>({
         },
         onPaginationChange: (updater) => {
             const newPagination = typeof updater === "function" ? updater(pagination) : updater
-            setPagination(newPagination)
 
             setParams({
                 page: newPagination.pageIndex + 1,
@@ -71,6 +71,7 @@ export function CustomDataTable<TData, TValue>({
         },
         manualPagination: true,
         manualSorting: true,
+        enableSortingRemoval: false
     })
 
     useEffect(() => {
