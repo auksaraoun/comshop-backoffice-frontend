@@ -6,7 +6,8 @@ import { useAuthStore, useMenuStore } from "@/store/useAuthStore";
 import {
     IconUsersGroup,
     IconDeviceDesktop,
-    IconFileInvoiceFilled
+    IconFileInvoiceFilled,
+    IconFile
 } from "@tabler/icons-react"
 
 import type { Menu } from "@/types/auth.type"
@@ -42,6 +43,12 @@ const menus: Array<Menu> = [
         title: "Orders",
         url: "/orders",
         icon: IconFileInvoiceFilled
+    },
+    {
+        id: 6,
+        title: "Blueprints",
+        url: "/blueprints",
+        icon: IconFile
     },
 ]
 

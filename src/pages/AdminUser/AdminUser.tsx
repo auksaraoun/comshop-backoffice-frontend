@@ -5,10 +5,10 @@ import api from "@/lib/api"
 import { useQuery, keepPreviousData } from "@tanstack/react-query"
 import { useQueryStates, parseAsInteger, parseAsString, parseAsStringLiteral } from 'nuqs'
 import { AdminUserCreate } from "../AdminUser/AdminUserCreate"
-import { AdminUserFilter } from "./AdminUserFilter"
 import { CustomDataTable } from "@/components/CustomDataTable"
 import { TableSkeleton } from "@/components/skeletons/TableSkeleton"
 import { TableLoading } from "@/components/skeletons/TableLoading"
+import { SearchFilter } from "@/components/SearchFilter"
 
 const fetchAdminUsers = async ({ page, search, perPage, sortBy, sortOrder }: FetchAdminUsersParams) => {
     const response: AxiosResponse<AdminUsersData> = await api.get('/api/admin-users', {
@@ -48,7 +48,7 @@ export function AdminUser() {
                 <AdminUserCreate />
 
                 <div className="w-full md:max-w-58" >
-                    <AdminUserFilter params={params} setParams={setParams} />
+                    <SearchFilter />
                 </div>
             </div>
 
