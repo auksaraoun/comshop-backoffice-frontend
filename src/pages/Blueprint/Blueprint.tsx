@@ -5,6 +5,8 @@ import type { BluePrintsData, FetchBlueprintsParams } from "@/types/blueprint"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { SearchFilter } from "@/components/SearchFilter"
+import { CustomDataTable } from "@/components/CustomDataTable"
+import { BlueprintColumn } from "./BlurprintColumn"
 
 const fetchBlueprints = async ({ page, perPage, sortBy, sortOrder, search }: FetchBlueprintsParams) => {
     const response = await api.get<BluePrintsData>('/api/blueprints', {
@@ -20,7 +22,7 @@ const fetchBlueprints = async ({ page, perPage, sortBy, sortOrder, search }: Fet
 }
 
 export function Blueprint() {
-    const [params] = useQueryStates(
+    const [params, setParams] = useQueryStates(
         {
             page: parseAsInteger.withDefault(1),
             perPage: parseAsInteger.withDefault(12),
@@ -46,7 +48,7 @@ export function Blueprint() {
 
                 <h2 className="font-bold text-2xl mb-5 px-2" >รายการ Admin</h2>
 
-                <div className="flex mb-10 md:mb-5 justify-between flex-wrap gap-y-8" >
+                <div className="flex mb-10 md:mb-5 justify-end flex-wrap gap-y-8" >
 
                     <div className="w-full md:max-w-58" >
                         <SearchFilter />
@@ -65,7 +67,12 @@ export function Blueprint() {
                             <TableLoading />
                         )}
                         <div className={isPlaceholderData ? "opacity-70 transition-opacity select-none z-0" : "transition-opacity"}>
-
+                            <CustomDataTable
+                                columns={BlueprintColumn}
+                                data={data}
+                                params={params}
+                                setParams={setParams}
+                            />
                         </div>
                     </div>
                 )}

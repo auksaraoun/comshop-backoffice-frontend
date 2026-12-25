@@ -1,0 +1,38 @@
+import { SortableHeader } from "@/components/SortableHeader"
+import type { Blueprint } from "@/types/blueprint"
+import type { ColumnDef } from "@tanstack/react-table"
+import { Button } from "@/components/ui/button"
+import { Link } from "react-router-dom"
+export const BlueprintColumn: ColumnDef<Blueprint>[] = [
+    {
+        accessorKey: "index",
+        header: "#",
+        cell: ({ row, table }) => {
+            const { pageIndex, pageSize } = table.getState().pagination
+            return pageIndex * pageSize + row.index + 1
+        }
+    },
+    {
+        accessorKey: "product_type_name",
+        header: ({ column }) => {
+            return <SortableHeader column={column} label="ประเภทสินค้า" />
+        },
+    },
+    {
+        accessorKey: "action",
+        header: "",
+        cell: ({ row }) => {
+            return (
+                <Button
+                    asChild key={row.original.id}
+                    variant="secondary"
+                    size="sm"
+                    className="bg-warning cursor-pointer hover:bg-warning/90 px-1 min-w-[70.1px]"
+                >
+                    <Link to={`/blueprints/${row.original.id}/edit`} >แก้ไข</Link>
+                </Button>
+            )
+        }
+    }
+
+]
