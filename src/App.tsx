@@ -11,7 +11,7 @@ import { Order } from './pages/Order/Order'
 import { ProductType } from './pages/ProductType/ProductType'
 import { ProductStock } from './pages/ProductStock/ProductStock'
 import { Blueprint } from './pages/Blueprint/Blueprint'
-import { BlueprintUpdate } from './pages/Blueprint/BlueprintUpdate'
+import { BlueprintEdit } from './pages/Blueprint/BlueprintEdit'
 
 
 function App() {
@@ -31,7 +31,7 @@ function App() {
               <Route path="/product-stocks" element={<ProductStock />} />
               <Route path="/orders" element={<Order />} />
               <Route path="/blueprints" element={<Blueprint />} />
-              <Route path="/blueprints/:id/edit" element={<BlueprintUpdate />} />
+              <Route path="/blueprints/:id/edit" element={<BlueprintEdit />} />
             </Route>
 
           </Route>
