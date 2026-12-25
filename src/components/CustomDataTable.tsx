@@ -53,6 +53,7 @@ export function CustomDataTable<TData, TValue>({
                 setParams({
                     sortBy: newSorting[0].id as 'id' | 'name' | 'username' | 'email',
                     sortOrder: newSorting[0].desc ? 'desc' : 'asc',
+                    page: 1
                 })
             }
         },
