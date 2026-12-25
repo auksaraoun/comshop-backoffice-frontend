@@ -4,11 +4,11 @@ import type { ProductTypesData, FetchProductTypesParams } from "@/types/product-
 import api from "@/lib/api"
 import { useQuery } from "@tanstack/react-query"
 import { useQueryStates, parseAsInteger, parseAsString, parseAsStringLiteral } from 'nuqs'
-import { ProductTypeFilter } from "./ProductTypeFilter"
 import { CustomDataTable } from "@/components/CustomDataTable"
 import { ProductTypeCreate } from "./ProductTypeCreate"
 import { TableSkeleton } from "@/components/skeletons/TableSkeleton"
 import { TableLoading } from "@/components/skeletons/TableLoading"
+import { SearchFilter } from "@/components/SearchFilter"
 
 const fetchProductTypes = async ({ page, search, perPage, sortBy, sortOrder }: FetchProductTypesParams) => {
     const response: AxiosResponse<ProductTypesData> = await api.get('/api/product-types', {
@@ -47,7 +47,7 @@ export function ProductType() {
                 <ProductTypeCreate />
 
                 <div className="w-full md:max-w-58" >
-                    <ProductTypeFilter params={params} setParams={setParams} disabled={isLoading || isFetching} />
+                    <SearchFilter />
                 </div>
             </div>
 
