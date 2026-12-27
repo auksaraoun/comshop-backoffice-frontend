@@ -6,12 +6,7 @@ export interface BlueprintOption {
     name: string,
 }
 
-export interface BlueprintAttr {
-    id: number,
-    name: string,
-    type: 'select' | 'text',
-    options: BlueprintOption[]
-}
+export type BlueprintAttr = z.infer<typeof attrSchema>
 
 export interface BlueprintTitle {
     id: number,
@@ -42,14 +37,14 @@ export interface BluePrintData {
 
 
 const id = z.number().int().optional()
-const name = z.string().trim().min(1).max(255)
+const name = z.string().trim().min(1, 'กรุณากรอกชื่อ').max(255, 'ชื่อต้องไม่เกิน 255 ตัวอักษร')
 
 const optionSchema = z.object({ id, name })
 
 const attrSchema = z.discriminatedUnion('type', [
     z.object({ id, name, type: z.literal('text'), options: z.tuple([]) }),
     z.object({ id, name, type: z.literal('select'), options: z.array(optionSchema) })
-])
+], { error: 'กรุณาเลือกประเภท' })
 
 const titleSchema = z.object({ id, name, attrs: z.array(attrSchema) })
 
@@ -72,6 +67,7 @@ export const BlueprintSchemaUpdate = z
 export type BlueprintUpdate = z.infer<typeof BlueprintSchemaUpdate>
 
 export interface FetchBlueprintsParams {
+
     page: number,
     perPage: number,
     sortBy: 'product_type_name' | 'id',

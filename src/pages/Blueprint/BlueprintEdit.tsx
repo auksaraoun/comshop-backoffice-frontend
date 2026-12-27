@@ -1,14 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Field, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePathParamsNumber } from "@/hooks/use-path-params-number"
 import api from "@/lib/api";
-import type { BluePrintData } from "@/types/blueprint";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useQuery } from "@tanstack/react-query";
-import { Form } from "react-hook-form";
-import { Navigate } from "react-router-dom";
+import { BlueprintSchemaUpdate, type BluePrintData, type BlueprintUpdate } from "@/types/blueprint";
+import { IconDeviceFloppy, IconPlus, IconTrash } from "@tabler/icons-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { FormProvider, useFieldArray, useForm } from "react-hook-form";
+import { Navigate, useNavigate } from "react-router-dom";
+import { BlueprintEditAttrs } from "./BlueprintEditAttrs";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Spinner } from "@/components/ui/spinner";
+import { isAxiosError } from "axios";
+import { useState } from "react";
+import type { ResponseError } from "@/types/util.type";
+import { AlertError } from "@/components/AlertError";
+import { handleApiError } from "@/utils/utils";
 
 const fetchBlueprint = async (id: number) => {
     const response = await api.get<BluePrintData>(`/api/blueprints/${id}`)
@@ -19,7 +26,7 @@ export function BlueprintEdit() {
 
     const params = usePathParamsNumber(['id'])
 
-    if (params === null) return <Navigate to="/404" />
+    if (params === null) return <Navigate to="/404" replace />
 
     const id = params.id
 
@@ -27,105 +34,142 @@ export function BlueprintEdit() {
 }
 
 function BlueprintForm({ id }: { id: number }) {
+    const [serverErrors, setServerErrors] = useState<ResponseError | undefined>()
+    const queryClient = useQueryClient()
+    const navigate = useNavigate()
+
     const { data, isLoading, isError } = useQuery({
-        queryKey: ['BlueprintEdit', id],
+        queryKey: ['Blueprints', id],
         queryFn: () => fetchBlueprint(id)
     })
 
-    console.log(data);
+    const mutation = useMutation({
+        mutationFn: (data: BlueprintUpdate) => api.put(`/api/blueprints/${id}`, data),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["Blueprints", id] })
+            navigate('/blueprints')
+        },
+        onError: (errors) => {
+            if (isAxiosError(errors) && errors.response?.status === 422) {
+                setServerErrors(errors.response.data)
+            } else {
+                handleApiError(errors)
+            }
+        }
+    })
 
+    const form = useForm<BlueprintUpdate>({
+        defaultValues: { titles: [] },
+        resolver: zodResolver(BlueprintSchemaUpdate),
+        values: data ? { titles: data.data.titles } : undefined
+    })
+
+    const { errors } = form.formState
+
+    const { fields, append, remove } = useFieldArray({ control: form.control, name: "titles", keyName: "key" })
+
+    const handleAddTitle = () => {
+        append({
+            name: "",
+            attrs: []
+        })
+        return
+    }
+
+    const handleRemoveTitle = (index: number) => {
+        remove(index)
+    }
+
+    const onSubmit = (data: BlueprintUpdate) => {
+        setServerErrors(undefined)
+        mutation.mutate(data)
+    }
     return (
-        <>
-            {!isLoading && !isError && data && (
-                <div className="max-w-[500px]" >
-                    <div className="flex flex-col mb-2" >
-                        <h2 className="font-bold text-2xl" >แก้ไข Blueprint</h2>
-                    </div>
-                    <div className="mb-3" >
-                        ชนิดสินค้า : {data.data.product_type_name}
-                    </div>
-                    <FieldGroup className="rounded-lg border p-4" >
-                        <FieldSet>
-                            <div className="flex justify-between" >
-                                <h3 className="font-bold text-xl" >หัวข้อหลัก</h3>
-                                <Button
-                                    variant="secondary"
-                                    size="sm"
-                                    className="bg-danger cursor-pointer hover:bg-danger/90 px-1"
-                                >
-                                    <IconTrash />
-                                </Button>
-                            </div>
-                            <FieldLabel className="" >
-                                ชื่อหัวข้อหลัก
-                                <span className="text-destructive" >
-                                    *
-                                </span>
-                            </FieldLabel>
-                            <Input />
-                        </FieldSet>
-                        <hr />
-                        <div className="flex justify-between" >
-                            <div className="text-xl" >หัวข้อย่อย</div>
-                            <div className="flex" >
-                                <Button
-                                    variant="secondary"
-                                    size="sm"
-                                    className="bg-primary cursor-pointer hover:bg-primary/90 px-1"
-                                >
-                                    <IconPlus />
-                                    <span>เพิ่มหัวข้อย่อย</span>
-                                </Button>
-                            </div>
+        <FormProvider {...form} >
+            <form onSubmit={form.handleSubmit(onSubmit)}
+            >
+                {!isLoading && !isError && data && (
+                    <div className="" >
+                        <div className="flex flex-col mb-2" >
+                            <h2 className="font-bold text-2xl" >แก้ไข Blueprint</h2>
                         </div>
-                        <FieldSet className="rounded-lg border p-4" >
-                            <Field className="" >
-                                <FieldLabel>ชื่อหัวข้อย่อย <span className="text-destructive" >*</span></FieldLabel>
-                                <Input
-                                    placeholder="ใส่ชื่อหัวข้อย่อย"
-                                />
-                            </Field>
-                            <Field className="" >
-                                <FieldLabel>ประเภทหัวข้อย่อย <span className="text-destructive" >*</span></FieldLabel>
-                                <Select>
-                                    <SelectTrigger
-                                        className="w-full"
-                                    >
-                                        <SelectValue placeholder="เลือกประเภท" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="text" >
-                                            Text
-                                        </SelectItem>
-                                        <SelectItem value="select" >
-                                            Select
-                                        </SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </Field>
-                            <hr />
-                            <FieldSet>
-                                <div className="flex justify-between" >
-                                    <FieldLabel>Options <span className="text-destructive" >*</span></FieldLabel>
-                                    <Button
-                                        variant="secondary"
-                                        size="sm"
-                                        className="bg-primary cursor-pointer hover:bg-primary/90 px-1"
-                                    >
-                                        <IconPlus />
-                                        <span>เพิ่ม Option</span>
-                                    </Button>
-                                </div>
-                                <Field className="rounded border p-4" >
-                                    <FieldLabel>ชื่อ option <span className="text-destructive" >*</span></FieldLabel>
-                                    <Input />
-                                </Field>
-                            </FieldSet>
-                        </FieldSet>
-                    </FieldGroup>
-                </div>
-            )}
-        </>
+                        <div className="mb-3" >
+                            ชนิดสินค้า : {data.data.product_type_name}
+                        </div>
+
+                        <Field>
+                            {serverErrors?.errors && <AlertError errors={serverErrors.errors} />}
+                        </Field>
+
+                        <div className="flex justify-between" >
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                className="bg-primary cursor-pointer hover:bg-primary/90 px-1 mb-4"
+                                onClick={() => handleAddTitle()}
+                                type="button"
+                            >
+                                <IconPlus />
+                                เพิ่มหัวข้อ
+                            </Button>
+                            <Button
+                                variant="secondary"
+                                size="sm"
+                                className="bg-primary cursor-pointer hover:bg-primary/90 px-1 mb-4"
+                                type="submit"
+                                disabled={mutation.isPending}
+                            >
+                                {mutation.isPending
+                                    ?
+                                    (<><Spinner />Loading</>)
+                                    :
+                                    (<><IconDeviceFloppy />บันทึก</>)
+                                }
+
+                            </Button>
+                        </div>
+
+                        <div className="grid grid-cols-12 gap-6" >
+                            {
+                                fields.map((field, index) => {
+                                    return (
+                                        <div key={`title.${field.key}`} className="col-span-12 lg:col-span-6 xl:col-span-4">
+                                            <FieldGroup className="rounded-lg border p-4" >
+                                                <FieldSet>
+                                                    <div className="flex justify-between" >
+                                                        <h3 className="font-bold text-xl" >หัวข้อหลัก</h3>
+                                                        <Button
+                                                            variant="destructive"
+                                                            size="sm"
+                                                            className="cursor-pointer px-1"
+                                                            onClick={() => handleRemoveTitle(index)}
+                                                            type="button"
+                                                        >
+                                                            <IconTrash />
+                                                        </Button>
+                                                    </div>
+                                                    <FieldLabel className="" >
+                                                        ชื่อหัวข้อหลัก
+                                                        <span className="text-destructive" >
+                                                            *
+                                                        </span>
+                                                    </FieldLabel>
+                                                    <Input {...form.register(`titles.${index}.name`)} />
+                                                    {errors.titles?.[index]?.name && <FieldError errors={[errors.titles[index].name]} />}
+                                                </FieldSet>
+                                                <hr />
+                                                <BlueprintEditAttrs titleIndex={index} />
+                                            </FieldGroup>
+                                        </div>
+                                    )
+                                })
+                            }
+                        </div>
+
+                    </div>
+                )}
+            </form>
+        </FormProvider>
     )
 
 }

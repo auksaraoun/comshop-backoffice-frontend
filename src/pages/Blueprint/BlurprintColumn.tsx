@@ -3,6 +3,7 @@ import type { Blueprint } from "@/types/blueprint"
 import type { ColumnDef } from "@tanstack/react-table"
 import { Button } from "@/components/ui/button"
 import { Link } from "react-router-dom"
+import { IconEdit } from "@tabler/icons-react"
 export const BlueprintColumn: ColumnDef<Blueprint>[] = [
     {
         accessorKey: "index",
@@ -29,7 +30,10 @@ export const BlueprintColumn: ColumnDef<Blueprint>[] = [
                     size="sm"
                     className="bg-warning cursor-pointer hover:bg-warning/90 px-1 min-w-[70.1px]"
                 >
-                    <Link to={`/blueprints/${row.original.id}/edit`} >แก้ไข</Link>
+                    <Link to={`/blueprints/${row.original.id}/edit`} >
+                        <IconEdit />
+                        แก้ไข
+                    </Link>
                 </Button>
             )
         }
