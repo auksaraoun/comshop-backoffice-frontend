@@ -35,7 +35,7 @@ export function Blueprint() {
 
 
     const { data, isError, isLoading, isFetching, isPlaceholderData } = useQuery({
-        queryKey: ['BlueprintTable', params],
+        queryKey: ['Blueprints', params],
         queryFn: () => fetchBlueprints(params),
         placeholderData: keepPreviousData,
         refetchOnWindowFocus: false,
