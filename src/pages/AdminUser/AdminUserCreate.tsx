@@ -69,6 +69,11 @@ export function AdminUserCreate() {
         }
     })
 
+    const onSubmit = (data: AdminUserStore) => {
+        setServerErrors(undefined)
+        mutate(data)
+    }
+
     return (
         <Dialog open={openDialog} >
             <DialogTrigger asChild>
@@ -94,7 +99,7 @@ export function AdminUserCreate() {
 
                 {serverErrors && serverErrors.errors && <AlertError errors={serverErrors.errors} />}
 
-                <form className='grid gap-y-4' onSubmit={handleSubmit((data) => mutate(data))} >
+                <form className='grid gap-y-4' onSubmit={handleSubmit(onSubmit)} >
                     <FieldGroup className='gap-4' >
                         <Field>
                             <Label className='gap-1' htmlFor="name-add">ชื่อ<div className='text-destructive' >*</div></Label>

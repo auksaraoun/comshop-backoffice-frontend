@@ -22,14 +22,14 @@ export interface ProductTypeData {
 }
 
 export const productTypeSchemaStore = z.object({
-    name: z.string().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
+    name: z.string().trim().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
 })
 
 export type ProductTypeStore = z.infer<typeof productTypeSchemaStore>
 
 
 export const ProductTypeSchemaUpdate = z.object({
-    name: z.string().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
+    name: z.string().trim().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
 })
 
 export type ProductTypeUpdate = z.infer<typeof ProductTypeSchemaUpdate>
@@ -38,6 +38,6 @@ export interface FetchProductTypesParams {
     perPage: number,
     page: number,
     search: string,
-    sortBy: 'id' | 'name' | 'username' | 'email',
+    sortBy: 'id' | 'name',
     sortOrder: 'asc' | 'desc',
 }

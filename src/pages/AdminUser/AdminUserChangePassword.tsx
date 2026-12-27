@@ -73,6 +73,11 @@ export function AdminUserChangePassword({ adminUser }: { adminUser: AdminUser })
         }
     })
 
+    const onSubmit = (data: AdminUserSchemaUpdatePassword) => {
+        setServerErrors(undefined)
+        mutate(data)
+    }
+
     return (
         <Dialog open={openDialog} >
             <DialogTrigger asChild>
@@ -98,7 +103,7 @@ export function AdminUserChangePassword({ adminUser }: { adminUser: AdminUser })
 
                 {serverErrors && serverErrors.errors && <AlertError errors={serverErrors.errors} />}
 
-                <form className='grid gap-y-4' onSubmit={handleSubmit((data) => mutate(data))} >
+                <form className='grid gap-y-4' onSubmit={handleSubmit(onSubmit)} >
                     <FieldGroup className='gap-4' >
                         <Field>
                             <Label className='gap-1' htmlFor="password-reset">Password<div className='text-destructive' >*</div></Label>

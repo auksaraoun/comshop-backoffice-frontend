@@ -23,7 +23,7 @@ export function ProductType() {
         {
             page: parseAsInteger.withDefault(1),
             perPage: parseAsInteger.withDefault(12),
-            sortBy: parseAsStringLiteral(['id', 'name', 'username', 'email']).withDefault('id'),
+            sortBy: parseAsStringLiteral(['id', 'name']).withDefault('id'),
             sortOrder: parseAsStringLiteral(['asc', 'desc']).withDefault('asc'),
             search: parseAsString.withDefault(''),
         },

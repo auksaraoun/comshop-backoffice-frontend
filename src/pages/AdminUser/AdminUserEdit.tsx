@@ -89,6 +89,11 @@ export function AdminUserEdit({ adminUser }: { adminUser: AdminUser }) {
         }
     })
 
+    const onSubmit = (data: AdminUserUpdate) => {
+        setServerErrors(undefined)
+        mutate(data)
+    }
+
     return (
         <Dialog open={openDialog} >
             <DialogTrigger asChild>
@@ -120,30 +125,30 @@ export function AdminUserEdit({ adminUser }: { adminUser: AdminUser }) {
 
                 {serverErrors && serverErrors.errors && <AlertError errors={serverErrors.errors} />}
 
-                <form className='grid gap-y-4' onSubmit={handleSubmit((data) => mutate(data))} >
+                <form className='grid gap-y-4' onSubmit={handleSubmit(onSubmit)} >
                     <FieldGroup className='gap-4' >
                         <Field>
-                            <Label className='gap-1' htmlFor="name-add">ชื่อ<div className='text-destructive' >*</div></Label>
+                            <Label className='gap-1' htmlFor="name-edit">ชื่อ<div className='text-destructive' >*</div></Label>
                             <Input
                                 {...register("name")}
-                                id="name-add"
+                                id="name-edit"
                             />
                             {errors.name && <FieldError errors={[errors.name]} />}
                         </Field>
                         <Field>
-                            <Label className='gap-1' htmlFor="email-add">Email<div className='text-destructive' >*</div></Label>
+                            <Label className='gap-1' htmlFor="email-edit">Email<div className='text-destructive' >*</div></Label>
                             <Input
 
                                 {...register("email")}
-                                id="email-add"
+                                id="email-edit"
                             />
                             {errors.email && <FieldError errors={[errors.email]} />}
                         </Field>
                         <Field>
-                            <Label className='gap-1' htmlFor="username-add">Username<div className='text-destructive' >*</div></Label>
+                            <Label className='gap-1' htmlFor="username-edit">Username<div className='text-destructive' >*</div></Label>
                             <Input
                                 {...register("username")}
-                                id="username-add"
+                                id="username-edit"
                             />
                             {errors.username && <FieldError errors={[errors.username]} />}
                         </Field>
