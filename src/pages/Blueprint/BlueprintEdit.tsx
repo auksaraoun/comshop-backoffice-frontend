@@ -16,6 +16,7 @@ import { useState } from "react";
 import type { ResponseError } from "@/types/util.type";
 import { AlertError } from "@/components/AlertError";
 import { handleApiError } from "@/utils/utils";
+import { toast } from "sonner";
 
 const fetchBlueprint = async (id: number) => {
     const response = await api.get<BluePrintData>(`/api/blueprints/${id}`)
@@ -47,6 +48,7 @@ function BlueprintForm({ id }: { id: number }) {
         mutationFn: (data: BlueprintUpdate) => api.put(`/api/blueprints/${id}`, data),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["Blueprints", id] })
+            toast.success(`แก้ไข Blueprint ${data?.data.product_type_name} สำเร็จ!`, { position: "top-center" })
             navigate('/blueprints')
         },
         onError: (errors) => {
@@ -168,6 +170,17 @@ function BlueprintForm({ id }: { id: number }) {
 
                     </div>
                 )}
+
+                {isLoading && (
+                    <div className="w-full flex items-center justify-center gap-2" >
+                        <Spinner /> กำลังโหลด...
+                    </div>
+                )}
+
+                {isError && (
+                    <h3 className="text-destructive text-3xl" >Server Error !</h3>
+                )}
+
             </form>
         </FormProvider>
     )

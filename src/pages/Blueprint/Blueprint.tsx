@@ -38,7 +38,6 @@ export function Blueprint() {
         queryKey: ['Blueprints', params],
         queryFn: () => fetchBlueprints(params),
         placeholderData: keepPreviousData,
-        refetchOnWindowFocus: false,
     })
 
 
@@ -46,7 +45,7 @@ export function Blueprint() {
         <>
             <div className="container mx-auto">
 
-                <h2 className="font-bold text-2xl mb-5 px-2" >รายการ Admin</h2>
+                <h2 className="font-bold text-2xl mb-5 px-2" >รายการ Blueprint</h2>
 
                 <div className="flex mb-10 md:mb-5 justify-end flex-wrap gap-y-8" >
 

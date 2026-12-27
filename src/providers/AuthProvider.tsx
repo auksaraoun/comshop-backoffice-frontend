@@ -7,7 +7,6 @@ import {
     IconUsersGroup,
     IconDeviceDesktop,
     IconFileInvoiceFilled,
-    IconFile
 } from "@tabler/icons-react"
 
 import type { Menu } from "@/types/auth.type"
@@ -36,6 +35,17 @@ const menus: Array<Menu> = [
                 title: "Stocks",
                 url: "/product-stocks",
             },
+            {
+                id: 6,
+                title: "Brands",
+                url: "/brands",
+            },
+            {
+                id: 7,
+                title: "Blueprints",
+                url: "/blueprints",
+            },
+
         ]
     },
     {
@@ -43,12 +53,6 @@ const menus: Array<Menu> = [
         title: "Orders",
         url: "/orders",
         icon: IconFileInvoiceFilled
-    },
-    {
-        id: 6,
-        title: "Blueprints",
-        url: "/blueprints",
-        icon: IconFile
     },
 ]
 
