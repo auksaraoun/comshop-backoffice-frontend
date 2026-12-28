@@ -1,16 +1,28 @@
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { SearchIcon } from "lucide-react"
+import { parseAsInteger, parseAsString, useQueryStates } from "nuqs"
 import { useEffect, useRef } from "react"
-import { useSearchParams } from "react-router-dom"
 import { useDebouncedCallback } from "use-debounce"
 
 export function SearchFilter() {
-    const [params, setParams] = useSearchParams()
-    const search = params.get('search') || ''
+    const [params, setParams] = useQueryStates(
+        {
+            page: parseAsInteger,
+            search: parseAsString,
+            sortBy: parseAsString,
+            sortOrder: parseAsString
+        },
+        { history: 'push' }
+    )
+
+    const search = params.search || ''
 
     const handleSearch = useDebouncedCallback((value: string) => {
         setParams({
-            search: value
+            search: value || null,
+            page: null,
+            sortBy: null,
+            sortOrder: null
         })
     }, 500)
 
