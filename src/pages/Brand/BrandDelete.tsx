@@ -42,7 +42,7 @@ export function BrandDelete({ brand }: { brand: Brand }) {
                     <AlertDialogMedia className="bg-destructive/10 text-destructive dark:bg-destructive/20 dark:text-destructive">
                         <Trash2Icon />
                     </AlertDialogMedia>
-                    <AlertDialogTitle>คุณต้องการลบ Admin User "{brand.name}" ใช่หรือไม่?</AlertDialogTitle>
+                    <AlertDialogTitle>คุณต้องการลบ Brand "{brand.name}" ใช่หรือไม่?</AlertDialogTitle>
                     <AlertDialogDescription>
                         การดำเนินการนี้ไม่สามารถย้อนกลับได้
                     </AlertDialogDescription>

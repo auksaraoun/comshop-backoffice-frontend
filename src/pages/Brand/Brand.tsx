@@ -9,21 +9,24 @@ import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } f
 import { BrandColumn } from "./BrandColumn"
 import { BrandCreate } from "./BrandCreate"
 
-const fetchBrands = async (params: FetchBrandParams) => {
+const fetchBrands = async ({ page, search, perPage, sortBy, sortOrder }: FetchBrandParams) => {
     const response = await api.get<BrandsData>('/api/brands', {
-        params
+        params: { per_page: perPage, page, search, sort_by: sortBy, sort_order: sortOrder }
     })
     return response.data
 }
 export function Brand() {
 
-    const [params, setParams] = useQueryStates({
-        page: parseAsInteger.withDefault(1),
-        perPage: parseAsInteger.withDefault(12),
-        sortBy: parseAsStringLiteral(['id', 'name']).withDefault('id'),
-        sortOrder: parseAsStringLiteral(['asc', 'desc']).withDefault('asc'),
-        search: parseAsString.withDefault('')
-    })
+    const [params, setParams] = useQueryStates(
+        {
+            page: parseAsInteger.withDefault(1),
+            perPage: parseAsInteger.withDefault(12),
+            sortBy: parseAsStringLiteral(['id', 'name']).withDefault('id'),
+            sortOrder: parseAsStringLiteral(['asc', 'desc']).withDefault('asc'),
+            search: parseAsString.withDefault('')
+        },
+        { history: 'push' }
+    )
 
     const { data, isLoading, isError, isFetching, isPlaceholderData } = useQuery({
         queryKey: ['Brands', params],
