@@ -25,8 +25,8 @@ export interface AdminUserData {
 }
 
 export const adminUserSchemaStore = z.object({
-    name: z.string().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
-    username: z.string().min(4, { message: "username ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" }),
+    name: z.string().trim().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" }),
+    username: z.string().trim().min(4, { message: "username ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" }),
     email: z.email({ message: 'อีเมล์ไม่ถูกต้อง' })
         .min(4, { message: "email ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" })
         .max(255, { message: "email ความยาวต้องไม่เกิน 255 ตัวอักษร" }),
@@ -41,8 +41,8 @@ export type AdminUserStore = z.infer<typeof adminUserSchemaStore>
 
 
 export const adminUserSchemaUpdate = z.object({
-    name: z.string().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อจ้องไม่เกิน 255 ตัวอักษร" }),
-    username: z.string().min(4, { message: "username ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" }),
+    name: z.string().trim().min(1, { message: 'จำเป็นต้องระบุ' }).max(255, { message: "ความยาวชื่อจ้องไม่เกิน 255 ตัวอักษร" }),
+    username: z.string().trim().min(4, { message: "username ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" }),
     email: z.email({ message: 'อีเมล์ไม่ถูกต้อง' })
         .min(4, { message: "email ความยาวต้องไม่ต่ำกว่า 4 ตัวอักษร" })
         .max(255, { message: "email ความยาวต้องไม่เกิน 255 ตัวอักษร" }),

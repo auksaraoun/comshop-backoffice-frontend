@@ -80,6 +80,11 @@ export function ProductTypeEdit({ productType }: { productType: ProductType }) {
         }
     })
 
+    const onSubmit = (data: ProductTypeUpdate) => {
+        setServerErrors(undefined)
+        mutate(data)
+    }
+
     return (
         <Dialog key={`dialog-product-type-${productType.id}`} open={openDialog} >
             <DialogTrigger asChild>
@@ -111,13 +116,13 @@ export function ProductTypeEdit({ productType }: { productType: ProductType }) {
 
                 {serverErrors && serverErrors.errors && <AlertError errors={serverErrors.errors} />}
 
-                <form className='grid gap-y-4' onSubmit={handleSubmit((data) => mutate(data))} >
+                <form className='grid gap-y-4' onSubmit={handleSubmit(onSubmit)} >
                     <FieldGroup className='gap-4' >
                         <Field>
-                            <Label className='gap-1' htmlFor="name-add">ชื่อ<div className='text-destructive' >*</div></Label>
+                            <Label className='gap-1' htmlFor="name-edit">ชื่อ<div className='text-destructive' >*</div></Label>
                             <Input
                                 {...register("name")}
-                                id="name-add"
+                                id="name-edit"
                             />
                             {errors.name && <FieldError errors={[errors.name]} />}
                         </Field>

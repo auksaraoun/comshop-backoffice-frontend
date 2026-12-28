@@ -15,10 +15,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:80/comshop-backoffice-backend/public'
+        target: 'http://localhost/comshop-backoffice-backend/public'
       },
       '/sanctum': {
-        target: 'http://localhost:80/comshop-backoffice-backend/public'
+        target: 'http://localhost/comshop-backoffice-backend/public'
       }
     }
   }
