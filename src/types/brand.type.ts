@@ -23,7 +23,7 @@ export interface BrandData {
 }
 
 export const BrandMutateSchema = z.object({
-    name: z.string().min(1, { message: "จำเป็นต้องระบุ" }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" })
+    name: z.string().trim().min(1, { message: "จำเป็นต้องระบุ" }).max(255, { message: "ความยาวชื่อต้องไม่เกิน 255 ตัวอักษร" })
 })
 
 export type BrandMutate = z.infer<typeof BrandMutateSchema>
@@ -32,6 +32,6 @@ export interface FetchBrandParams {
     perPage: number,
     page: number,
     search: string,
-    sortBy: 'name',
+    sortBy: 'id' | 'name',
     sortOrder: 'asc' | 'desc'
 }

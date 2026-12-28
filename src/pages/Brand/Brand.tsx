@@ -1,7 +1,13 @@
+import { CustomDataTable } from "@/components/CustomDataTable"
+import { SearchFilter } from "@/components/SearchFilter"
+import { TableLoading } from "@/components/skeletons/TableLoading"
+import { TableSkeleton } from "@/components/skeletons/TableSkeleton"
 import api from "@/lib/api"
 import type { BrandsData, FetchBrandParams } from "@/types/brand.type"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
+import { BrandColumn } from "./BrandColumn"
+import { BrandCreate } from "./BrandCreate"
 
 const fetchBrands = async (params: FetchBrandParams) => {
     const response = await api.get<BrandsData>('/api/brands', {
@@ -14,27 +20,27 @@ export function Brand() {
     const [params, setParams] = useQueryStates({
         page: parseAsInteger.withDefault(1),
         perPage: parseAsInteger.withDefault(12),
-        sortBy: parseAsStringLiteral(['name']).withDefault('name'),
+        sortBy: parseAsStringLiteral(['id', 'name']).withDefault('id'),
         sortOrder: parseAsStringLiteral(['asc', 'desc']).withDefault('asc'),
         search: parseAsString.withDefault('')
     })
 
-    const { data, isLoading, isError, isFetching } = useQuery({
+    const { data, isLoading, isError, isFetching, isPlaceholderData } = useQuery({
         queryKey: ['Brands', params],
         queryFn: () => fetchBrands(params),
         placeholderData: keepPreviousData,
+        refetchOnWindowFocus: false
     })
-
-    console.log(data);
-
 
     return (
         <div className="container mx-auto">
 
-            <h2 className="font-bold text-2xl mb-5 px-2" >รายการ Blueprint</h2>
+            <h2 className="font-bold text-2xl mb-5 px-2" >รายการ Brand</h2>
 
-            <div className="flex mb-10 md:mb-5 justify-end flex-wrap gap-y-8" >
-
+            <div className="flex mb-10 md:mb-5 justify-between flex-wrap gap-y-8" >
+                <div>
+                    <BrandCreate />
+                </div>
                 <div className="w-full md:max-w-58" >
                     <SearchFilter />
                 </div>
@@ -53,7 +59,7 @@ export function Brand() {
                     )}
                     <div className={isPlaceholderData ? "opacity-70 transition-opacity select-none z-0" : "transition-opacity"}>
                         <CustomDataTable
-                            columns={BlueprintColumn}
+                            columns={BrandColumn}
                             data={data}
                             params={params}
                             setParams={setParams}
