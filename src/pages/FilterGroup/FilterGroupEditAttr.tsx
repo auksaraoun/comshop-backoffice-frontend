@@ -39,6 +39,7 @@ export function FilterGroupEditAttr({ attrIndex, onRemove }: FilterGroupEditAttr
         if (isValid && inputNewOption.current) {
             append({ name: inputNewOption.current.value.trim() }, { shouldFocus: false })
             inputNewOption.current.value = ""
+            inputNewOption.current.setCustomValidity("")
             inputNewOption.current.focus()
         }
     }
@@ -64,6 +65,9 @@ export function FilterGroupEditAttr({ attrIndex, onRemove }: FilterGroupEditAttr
                     <Input
                         aria-invalid={!!errors.attrs?.[attrIndex]?.name}
                         {...register(`attrs.${attrIndex}.name`)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') e.preventDefault()
+                        }}
                     />
                     {errors.attrs?.[attrIndex]?.name && <FieldError errors={[errors.attrs?.[attrIndex]?.name]} />}
                 </Field>
@@ -81,6 +85,9 @@ export function FilterGroupEditAttr({ attrIndex, onRemove }: FilterGroupEditAttr
                                     }
                                 }}
                                 onChange={(e) => {
+                                    // กันการบันทึกเมื่อยังมีตัวเลือกที่พิมพ์ค้างไว้แต่ยังไม่ได้เพิ่ม
+                                    const hasPendingOption = e.currentTarget.value.trim().length > 0
+                                    e.currentTarget.setCustomValidity(hasPendingOption ? 'กด Enter หรือ + เพื่อเพิ่มตัวเลือกก่อนบันทึก' : '')
                                     if (e.currentTarget.value.length > 0) validateInputNewOption()
                                     if (e.currentTarget.value.length == 0) setisNewOptionValid(true)
                                 }}

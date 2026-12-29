@@ -40,7 +40,11 @@ export function FilterAttr({ id }: { id: number }) {
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ['FilterGroups', id],
-        queryFn: () => fetchBlueprint(id)
+        queryFn: () => fetchBlueprint(id),
+        // ไม่โหลดซ้ำหรือใช้ cache เก่า เพราะข้อมูลใหม่จะ reset ฟอร์มที่กำลังแก้อยู่
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
+        gcTime: 0
     })
 
     const { mutate, isPending } = useMutation({
@@ -80,8 +84,8 @@ export function FilterAttr({ id }: { id: number }) {
     }
 
     const onSubmit = (data: FilterGroupUpdate) => {
+        setServerErrors(undefined)
         mutate(data)
-        return
     }
 
     return (

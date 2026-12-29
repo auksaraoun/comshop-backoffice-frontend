@@ -22,6 +22,9 @@ export function FieldGroupEditOption({ attrIndex, optionIndex, onRemove }: Filte
                     aria-invalid={!!errors.attrs?.[attrIndex]?.options?.[optionIndex]?.name}
                     placeholder="ตัวเลือก"
                     {...register(`attrs.${attrIndex}.options.${optionIndex}.name`)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') e.preventDefault()
+                    }}
                 />
                 <Button
                     variant="ghost"
