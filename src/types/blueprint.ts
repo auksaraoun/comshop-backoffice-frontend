@@ -31,7 +31,6 @@ export interface BluePrintsData {
 export interface BluePrintData {
     data: Blueprint,
     message: string,
-    meta: Meta,
     success: boolean
 }
 

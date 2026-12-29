@@ -45,6 +45,11 @@ const menus: Array<Menu> = [
                 title: "Blueprints",
                 url: "/blueprints",
             },
+            {
+                id: 8,
+                title: "Filter",
+                url: "/filter-groups",
+            },
 
         ]
     },

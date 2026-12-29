@@ -12,13 +12,13 @@ z.config(z.locales.th())
 
 
 createRoot(document.getElementById('root')!).render(
-  // <StrictMode>
-  <BrowserRouter>
-    <NuqsAdapter>
-      <QueryClientProvider client={queryClient} >
-        <App />
-      </QueryClientProvider>
-    </NuqsAdapter>
-  </BrowserRouter>
-  // </StrictMode>,
+  <StrictMode>
+    <BrowserRouter>
+      <NuqsAdapter>
+        <QueryClientProvider client={queryClient} >
+          <App />
+        </QueryClientProvider>
+      </NuqsAdapter>
+    </BrowserRouter>
+  </StrictMode>
 )

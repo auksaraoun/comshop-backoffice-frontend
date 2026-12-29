@@ -13,6 +13,8 @@ import { ProductStock } from './pages/ProductStock/ProductStock'
 import { Blueprint } from './pages/Blueprint/Blueprint'
 import { BlueprintEdit } from './pages/Blueprint/BlueprintEdit'
 import { Brand } from './pages/Brand/Brand'
+import { FilterGroup } from './pages/FilterGroup/FilterGroup'
+import { FilterGroupEdit } from './pages/FilterGroup/FilterGroupEdit'
 
 
 function App() {
@@ -34,6 +36,8 @@ function App() {
               <Route path="/blueprints" element={<Blueprint />} />
               <Route path="/blueprints/:id/edit" element={<BlueprintEdit />} />
               <Route path="/brands" element={<Brand />} />
+              <Route path="/filter-groups" element={<FilterGroup />} />
+              <Route path="/filter-groups/:id/edit" element={<FilterGroupEdit />} />
             </Route>
 
           </Route>
