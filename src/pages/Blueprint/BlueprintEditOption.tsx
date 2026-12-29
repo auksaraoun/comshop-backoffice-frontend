@@ -42,7 +42,12 @@ export function BlueprintEditOption({ titleIndex, attrIndex }: { titleIndex: num
                                 <IconTrash />
                             </Button>
                         </div>
-                        <Input {...register(`titles.${titleIndex}.attrs.${attrIndex}.options.${index}.name`)} />
+                        <Input
+                            {...register(`titles.${titleIndex}.attrs.${attrIndex}.options.${index}.name`)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') e.preventDefault()
+                            }}
+                        />
                         {errors.titles?.[titleIndex]?.attrs?.[attrIndex]?.options?.[index]?.name &&
                             <FieldError errors={[errors.titles?.[titleIndex]?.attrs?.[attrIndex]?.options?.[index]?.name]} />
                         }

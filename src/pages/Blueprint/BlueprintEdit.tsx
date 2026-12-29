@@ -41,7 +41,11 @@ function BlueprintForm({ id }: { id: number }) {
 
     const { data, isLoading, isError } = useQuery({
         queryKey: ['Blueprints', id],
-        queryFn: () => fetchBlueprint(id)
+        queryFn: () => fetchBlueprint(id),
+        // ไม่โหลดซ้ำหรือใช้ cache เก่า เพราะข้อมูลใหม่จะ reset ฟอร์มที่กำลังแก้อยู่
+        refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
+        gcTime: 0
     })
 
     const mutation = useMutation({
@@ -156,7 +160,12 @@ function BlueprintForm({ id }: { id: number }) {
                                                             *
                                                         </span>
                                                     </FieldLabel>
-                                                    <Input {...form.register(`titles.${index}.name`)} />
+                                                    <Input
+                                                        {...form.register(`titles.${index}.name`)}
+                                                        onKeyDown={(e) => {
+                                                            if (e.key === 'Enter') e.preventDefault()
+                                                        }}
+                                                    />
                                                     {errors.titles?.[index]?.name && <FieldError errors={[errors.titles[index].name]} />}
                                                 </FieldSet>
                                                 <hr />

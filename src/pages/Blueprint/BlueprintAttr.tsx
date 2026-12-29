@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import type { BlueprintUpdate } from "@/types/blueprint"
 import { IconTrash } from "@tabler/icons-react"
-import { Controller, useFormContext, useWatch, type ControllerRenderProps } from "react-hook-form"
+import { Controller, useFormContext, useWatch } from "react-hook-form"
 import { BlueprintEditOption } from "./BlueprintEditOption"
 
 type BlueprintAttrParameter = {
@@ -15,7 +15,7 @@ type BlueprintAttrParameter = {
 
 export function BlueprintEditAttr({ titleIndex, attrIndex, onRemove }: BlueprintAttrParameter) {
 
-    const { control, setValue, register, formState } = useFormContext<BlueprintUpdate>()
+    const { control, register, formState } = useFormContext<BlueprintUpdate>()
 
     const errors = formState.errors
 
@@ -23,11 +23,6 @@ export function BlueprintEditAttr({ titleIndex, attrIndex, onRemove }: Blueprint
         control,
         name: `titles.${titleIndex}.attrs.${attrIndex}.type`
     })
-
-    const handleChangeSelect = (value: string, field: ControllerRenderProps<BlueprintUpdate>, index: number) => {
-        field.onChange(value)
-        setValue(`titles.${titleIndex}.attrs.${index}.options`, [])
-    }
 
     return (
         <FieldSet className="rounded-lg border p-4" >
@@ -47,6 +42,9 @@ export function BlueprintEditAttr({ titleIndex, attrIndex, onRemove }: Blueprint
                 <Input
                     placeholder="ใส่ชื่อหัวข้อย่อย"
                     {...register(`titles.${titleIndex}.attrs.${attrIndex}.name`)}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter') e.preventDefault()
+                    }}
                 />
                 {errors.titles?.[titleIndex]?.attrs?.[attrIndex]?.name && <FieldError errors={[errors.titles?.[titleIndex].attrs?.[attrIndex].name]} />}
             </Field>
@@ -57,7 +55,7 @@ export function BlueprintEditAttr({ titleIndex, attrIndex, onRemove }: Blueprint
                     name={`titles.${titleIndex}.attrs.${attrIndex}.type`}
                     render={({ field }) => {
                         return (
-                            <Select value={field.value} onValueChange={(value) => handleChangeSelect(value, field, attrIndex)} >
+                            <Select value={field.value} onValueChange={field.onChange} >
                                 <SelectTrigger
                                     className="w-full"
                                 >
