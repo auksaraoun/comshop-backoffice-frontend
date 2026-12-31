@@ -1,5 +1,5 @@
 import { SortableHeader } from "@/components/SortableHeader"
-import type { Blueprint } from "@/types/blueprint"
+import type { Blueprint } from "@/types/blueprint.type"
 import type { ColumnDef } from "@tanstack/react-table"
 import { Button } from "@/components/ui/button"
 import { Link } from "react-router-dom"

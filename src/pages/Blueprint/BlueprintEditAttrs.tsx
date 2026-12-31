@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import type { BlueprintUpdate } from "@/types/blueprint";
+import type { BlueprintUpdate } from "@/types/blueprint.type";
 import { IconPlus } from "@tabler/icons-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { BlueprintEditAttr } from "./BlueprintAttr";

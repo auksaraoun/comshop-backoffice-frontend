@@ -57,3 +57,8 @@ export interface ResponseFetchDatas<TData,> {
     meta: Meta
     success: boolean
 }
+
+export interface ImageFile extends File {
+    preview: string,
+    key: string
+}

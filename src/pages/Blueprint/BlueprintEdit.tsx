@@ -3,7 +3,7 @@ import { Field, FieldError, FieldGroup, FieldLabel, FieldSet } from "@/component
 import { Input } from "@/components/ui/input";
 import { usePathParamsNumber } from "@/hooks/use-path-params-number"
 import api from "@/lib/api";
-import { BlueprintSchemaUpdate, type BluePrintData, type BlueprintUpdate } from "@/types/blueprint";
+import { BlueprintSchemaUpdate, type BluePrintData, type BlueprintUpdate } from "@/types/blueprint.type";
 import { IconDeviceFloppy, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FormProvider, useFieldArray, useForm } from "react-hook-form";

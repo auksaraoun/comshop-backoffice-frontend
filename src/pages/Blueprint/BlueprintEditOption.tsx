@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel, FieldSet } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import type { BlueprintUpdate } from "@/types/blueprint";
+import type { BlueprintUpdate } from "@/types/blueprint.type";
 import { IconPlus, IconTrash } from "@tabler/icons-react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 

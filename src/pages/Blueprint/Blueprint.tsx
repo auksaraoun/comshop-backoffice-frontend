@@ -1,7 +1,7 @@
 import { TableLoading } from "@/components/skeletons/TableLoading"
 import { TableSkeleton } from "@/components/skeletons/TableSkeleton"
 import api from "@/lib/api"
-import type { BluePrintsData, FetchBlueprintsParams } from "@/types/blueprint"
+import type { BluePrintsData, FetchBlueprintsParams } from "@/types/blueprint.type"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { parseAsInteger, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs"
 import { SearchFilter } from "@/components/SearchFilter"
