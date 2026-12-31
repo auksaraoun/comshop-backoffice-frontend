@@ -50,8 +50,9 @@ export function CustomDataTable<TData, TValue>({
         onSortingChange: (updater) => {
             const newSorting = typeof updater === "function" ? updater(sorting) : updater
             if (newSorting.length > 0) {
+                console.log(newSorting);
                 setParams({
-                    sortBy: newSorting[0].id as 'id' | 'name' | 'username' | 'email',
+                    sortBy: newSorting[0].id,
                     sortOrder: newSorting[0].desc ? 'desc' : 'asc',
                     page: 1
                 })

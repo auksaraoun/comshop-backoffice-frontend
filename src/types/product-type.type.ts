@@ -41,3 +41,9 @@ export interface FetchProductTypesParams {
     sortBy: 'id' | 'name',
     sortOrder: 'asc' | 'desc',
 }
+
+export interface ProductTypesAll {
+    data: ProductType[],
+    message: string,
+    success: true
+}

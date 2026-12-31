@@ -50,6 +50,11 @@ const menus: Array<Menu> = [
                 title: "Filter",
                 url: "/filter-groups",
             },
+            {
+                id: 9,
+                title: "Products",
+                url: "/products",
+            },
 
         ]
     },

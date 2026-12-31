@@ -35,3 +35,9 @@ export interface FetchBrandParams {
     sortBy: 'id' | 'name',
     sortOrder: 'asc' | 'desc'
 }
+
+export interface BrandsAll {
+    data: Brand[],
+    message: string,
+    success: true
+}
